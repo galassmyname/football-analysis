@@ -16,9 +16,11 @@ __pycache__/
 # Fichiers système
 .DS_Store
 Thumbs.db
+
 # Données lourdes
 /data/videos/
 /data/outputs/
 
-# Poids de modèles
+# Poids de modèles et sorties Ultralytics
 *.pt
+runs/
