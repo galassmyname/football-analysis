@@ -1,0 +1,12 @@
+# Marquages réglementaires d'un terrain à 11 (Lois du jeu IFAB), en mètres.
+# Repère : origine au MILIEU de la ligne de but visible ;
+#          X = vers le centre du terrain ; Y = le long de la ligne de but (gauche < 0 < droite sur l'image).
+terrain:
+  modele: surface_11
+  grande_surface_profondeur: 16.5
+  grande_surface_largeur: 40.32
+  petite_surface_profondeur: 5.5
+  petite_surface_largeur: 18.32
+  point_penalty: 11.0
+  rayon_arc: 9.15
+  dimensions_estimees: false

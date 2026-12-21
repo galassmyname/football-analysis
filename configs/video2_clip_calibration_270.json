@@ -1,0 +1,61 @@
+{
+  "video": "video2_clip.mp4",
+  "image": 270,
+  "H_image_vers_terrain": [
+    [
+      0.03882909041745885,
+      -0.6533217930847443,
+      184.61934145329388
+    ],
+    [
+      -0.11746267910581375,
+      -0.3978809401727857,
+      215.05866305255296
+    ],
+    [
+      -0.00016781175503489064,
+      -0.016175004209092517,
+      1.0
+    ]
+  ],
+  "points": {
+    "grande surface : coin sur ligne de but, gauche": [
+      193.2,
+      291.59999999999997
+    ],
+    "grande surface : coin sur ligne de but, droite": [
+      1472.3999999999999,
+      369.59999999999997
+    ],
+    "grande surface : coin avant droit": [
+      1366.8,
+      580.8
+    ],
+    "petite surface : coin sur ligne de but, gauche": [
+      454.79999999999995,
+      312.0
+    ],
+    "petite surface : coin sur ligne de but, droite": [
+      1038.0,
+      343.2
+    ],
+    "petite surface : coin avant gauche": [
+      332.4,
+      343.2
+    ],
+    "petite surface : coin avant droit": [
+      938.4,
+      385.2
+    ],
+    "point de penalty": [
+      453.59999999999997,
+      403.2
+    ],
+    "arc : croisement avec la surface, droite": [
+      576.0,
+      495.59999999999997
+    ]
+  },
+  "erreur_moyenne_m": 0.3239361345767975,
+  "dimensions_estimees": false
+}

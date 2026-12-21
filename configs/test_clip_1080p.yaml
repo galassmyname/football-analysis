@@ -1,0 +1,12 @@
+# Description du terrain de cette vidéo (toutes les longueurs en mètres).
+# Repère : X le long de la longueur (0 = ligne de but de GAUCHE sur l'image),
+#          Y le long de la largeur (0 = ligne de touche du FOND, côté grillage).
+# ATTENTION : valeurs ESTIMÉES (terrain à 7 « typique »). Remplace-les si tu connais
+# les vraies mesures : toutes les distances calculées en dépendent.
+terrain:
+  longueur: 60.0
+  largeur: 40.0
+  rayon_rond_central: 6.0
+  surface_profondeur: 12.0      # distance ligne de but -> ligne avant de la surface
+  surface_largeur: 24.0
+  dimensions_estimees: true
