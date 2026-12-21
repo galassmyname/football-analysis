@@ -10,3 +10,10 @@ terrain:
   point_penalty: 11.0
   rayon_arc: 9.15
   dimensions_estimees: false
+
+# Phase 6 : correspondance équipe -> groupes de la Phase 4 (à modifier).
+# Mets « ignorer » pour les groupes à exclure des stats (entraîneurs, arbitres).
+equipes:
+  jaunes: [0]
+  rouges: [1, 3]
+  ignorer: [2]
