@@ -17,3 +17,5 @@ equipes:
   jaunes: [0]
   rouges: [1, 3]
   ignorer: [2]
+joueurs:
+  vitesse_max_kmh: 25
