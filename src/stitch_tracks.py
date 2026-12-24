@@ -11,7 +11,6 @@ Sorties : data/outputs/<video>_<tracker>_stitched.csv (colonne id corrigée + id
 Utilisation :
     python src/stitch_tracks.py test_clip_1080p.mp4 bytetrack.yaml
 """
-
 import sys
 from pathlib import Path
 
@@ -43,18 +42,13 @@ def dessiner_video(video, sortie, df):
     if not cap.isOpened():
         sys.exit(f"Erreur : impossible d'ouvrir la vidéo : {video}")
     fps = cap.get(cv2.CAP_PROP_FPS)
-    taille = (
-        int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)),
-        int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)),
-    )
+    taille = (int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)))
     writer = cv2.VideoWriter(str(sortie), cv2.VideoWriter_fourcc(*"mp4v"), fps, taille)
     if not writer.isOpened():
         cap.release()
         sys.exit(f"Erreur : impossible de créer la vidéo : {sortie}")
 
-    par_image = dict(
-        tuple(df.groupby("image"))
-    )  # numéro d'image -> lignes de cette image
+    par_image = dict(tuple(df.groupby("image")))   # numéro d'image -> lignes de cette image
     n = 0
     try:
         while True:
@@ -63,29 +57,15 @@ def dessiner_video(video, sortie, df):
                 break
             if n in par_image:
                 for _, l in par_image[n].iterrows():
-                    x1, y1, x2, y2 = (
-                        int(l["x1"]),
-                        int(l["y1"]),
-                        int(l["x2"]),
-                        int(l["y2"]),
-                    )
+                    x1, y1, x2, y2 = int(l["x1"]), int(l["y1"]), int(l["x2"]), int(l["y2"])
                     if l["classe"] == CLASSE_BALLON:
                         cv2.rectangle(image, (x1, y1), (x2, y2), (0, 255, 255), 2)
                         continue
                     # Orange si l'ID a été corrigé par le recollage, bleu sinon
-                    couleur = (
-                        (0, 140, 255) if l["id"] != l["id_origine"] else (255, 80, 0)
-                    )
+                    couleur = (0, 140, 255) if l["id"] != l["id_origine"] else (255, 80, 0)
                     cv2.rectangle(image, (x1, y1), (x2, y2), couleur, 2)
-                    cv2.putText(
-                        image,
-                        f"id:{int(l['id'])}",
-                        (x1, y1 - 6),
-                        cv2.FONT_HERSHEY_SIMPLEX,
-                        0.6,
-                        couleur,
-                        2,
-                    )
+                    cv2.putText(image, f"id:{int(l['id'])}", (x1, y1 - 6),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.6, couleur, 2)
             writer.write(image)
             n += 1
     finally:
@@ -115,6 +95,13 @@ def main():
     finally:
         cap.release()
 
+    # Phase 8.4 : jamais de recollage entre deux plans différents (une coupure TV sépare tout)
+    if "plan" in df.columns:
+        plan_de = df.groupby("id")["plan"].first()
+        avant_filtre = len(paires)
+        paires = [p for p in paires if plan_de.get(p["ancien"]) == plan_de.get(p["nouveau"])]
+        print(f"Paires entre deux plans différents, refusées : {avant_filtre - len(paires)}")
+
     # 1. On ne recolle que les paires jugées « C probable »
     parent = {p["nouveau"]: p["ancien"] for p in paires if p["verdict"] == "C probable"}
     ignorees = [p for p in paires if p["verdict"] != "C probable"]
@@ -131,10 +118,8 @@ def main():
     for nouveau, ancien in sorted(parent.items(), key=lambda x: x[1]):
         print(f"  {nouveau} -> {id_racine(nouveau, parent)}")
     if ignorees:
-        print(
-            f"Paires NON recollées (à vérifier) : "
-            + ", ".join(f"{p['ancien']}->{p['nouveau']}" for p in ignorees)
-        )
+        print(f"Paires NON recollées (à vérifier) : "
+              + ", ".join(f"{p['ancien']}->{p['nouveau']}" for p in ignorees))
     print(f"Personnes suivies au moins 1 s : {avant} avant -> {apres} après")
     print(f"CSV corrigé : {sortie_csv}")
 

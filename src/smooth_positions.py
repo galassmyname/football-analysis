@@ -134,6 +134,14 @@ def main():
 
     pistes = [lisser_piste(g, fps) for _, g in pers.groupby("id")]
     if len(ballon):
+        # Plusieurs « ballons » sur une image = fausses détections (ou plusieurs ballons à l'entraînement).
+        # On garde la détection la plus sûre (conf la plus haute) de chaque image.
+        if "conf" in ballon.columns:
+            ballon = ballon.sort_values("conf", ascending=False)
+        else:
+            print("(Pas de colonne conf : relance pitch_view.py pour choisir le ballon le plus sûr)")
+        multi = int((ballon.groupby("image").size() > 1).sum())
+        print(f"Images avec plusieurs ballons détectés : {multi}")
         pistes.append(lisser_piste(ballon.drop_duplicates("image"), fps))
     lisse = pd.concat(pistes, ignore_index=True)
     lisse[["id", "classe"]] = lisse[["id", "classe"]].astype(int)
