@@ -6,3 +6,7 @@ scikit-learn
 matplotliblap
 lap
 pyyaml
+fastapi
+uvicorn
+python-multipart
+imageio-ffmpeg

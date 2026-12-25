@@ -1,6 +1,3 @@
-# Marquages réglementaires d'un terrain à 11 (Lois du jeu IFAB), en mètres.
-# Repère : origine au MILIEU de la ligne de but visible ;
-#          X = vers le centre du terrain ; Y = le long de la ligne de but (gauche < 0 < droite sur l'image).
 terrain:
   modele: surface_11
   grande_surface_profondeur: 16.5
@@ -10,12 +7,13 @@ terrain:
   point_penalty: 11.0
   rayon_arc: 9.15
   dimensions_estimees: false
-
-# Phase 6 : correspondance équipe -> groupes de la Phase 4 (à modifier).
-# Mets « ignorer » pour les groupes à exclure des stats (entraîneurs, arbitres).
 equipes:
-  jaunes: [0]
-  rouges: [1, 3]
-  ignorer: [2]
+  PSG:
+  - 0
+  ARSENAL:
+  - 1
+  - 3
+  equipe_2:
+  - 2
 joueurs:
-  vitesse_max_kmh: 25
+  vitesse_max_kmh: 36.0
